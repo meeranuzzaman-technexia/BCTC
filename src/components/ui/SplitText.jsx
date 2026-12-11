@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 /**
  * Splits text into words and slides each word up into view when scrolled into viewport.
@@ -17,6 +17,7 @@ export default function SplitText({
   once = true, // kept for backwards compatibility — reveal is always once
 }) {
   const ref = useRef(null);
+  const reduceMotion = useReducedMotion();
   const [show, setShow] = useState(false);
   const arr = Array.isArray(lines) ? lines : [lines];
   let wordIndex = 0;
@@ -53,8 +54,8 @@ export default function SplitText({
               >
                 <motion.span
                   className="inline-block will-change-transform"
-                  initial={{ y: "110%" }}
-                  animate={show ? { y: "0%" } : { y: "110%" }}
+                  initial={reduceMotion ? false : { y: "110%" }}
+                  animate={show || reduceMotion ? { y: "0%" } : { y: "110%" }}
                   transition={{
                     duration: 0.9,
                     delay: delay + i * stagger,

@@ -18,9 +18,8 @@ export default function Sides() {
        No padding on the wrapper — a gap here shows up as a white strip under
        the image/panel before the dark section. The extra bottom space is
        given inside the text panel instead (lg:pb-12). */
-    <PageScroll className="bg-paper">
+    <PageScroll id="about" className="bg-paper">
       <section
-        id="about"
         data-logo="white"
         className="relative z-20 flex min-h-[100svh] flex-col bg-paper lg:min-h-[100svh] lg:flex-row"      >
       {/* Image — on lg it is absolutely positioned so it always fills the
@@ -47,7 +46,7 @@ export default function Sides() {
           </Reveal>
 
           {/* Credibility stats */}
-          <div className="grid w-full grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+          <div className="grid w-full grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-3">
             {JOURNEY.stats.map((s) => (
               <div key={s.label} className="dash-top flex flex-col gap-2 pt-4">
                 <p className="text-[clamp(20px,1.8vw,30px)] font-medium leading-none tracking-[-0.02em] text-ink">

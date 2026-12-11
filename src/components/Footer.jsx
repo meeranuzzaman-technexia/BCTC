@@ -1,3 +1,5 @@
+import Reveal from "./ui/Reveal.jsx";
+import SiteLink from "./ui/SiteLink.jsx";
 import { FOOTER, SOCIAL_LINKS } from "../data/content.js";
 
 /**
@@ -100,33 +102,33 @@ export default function Footer() {
         {/* Top row */}
         <div className="flex w-full flex-col justify-between gap-10 lg:flex-row lg:items-start">
           {/* Logo + description + socials */}
-          <div className="flex w-full flex-col gap-6 lg:max-w-[34%]">
-            <a href="#home" aria-label="Bone Care Trauma Centre — Home" className="w-fit">
+          <div className="flex w-full flex-col gap-6 lg:max-w-[75%]">
+            <SiteLink href="#home" aria-label="Bone Care Trauma Centre — Home" className="w-fit">
               <img
                 src="/media/bone-care-white.png"
                 alt="Bone Care Trauma Centre"
-                className="h-auto w-[15%]"
+                className="h-auto w-[30%]"
               />
-            </a>
-            <p className="t-base text-paper/85">{FOOTER.tagline}</p>
+            </SiteLink>
+            {/* <p className="t-base text-paper/85">{FOOTER.tagline}</p> */}
             <p className="max-w-[70%] t-small font-normal text-paper/65">{FOOTER.since}</p>
 
             {socials.length > 0 && (
-              <ul className="flex items-center gap-6">
+              <ul className="flex flex-wrap items-center gap-3">
                 {socials.map((s) => {
                   const Icon = SOCIAL_ICONS[s.label];
                   if (!Icon) return null;
                   return (
                     <li key={s.label}>
-                      <a
+                      <SiteLink
                         href={s.href}
                         target={s.href.startsWith("http") ? "_blank" : undefined}
                         rel="noreferrer"
                         aria-label={s.label}
-                        className="text-paper/55 transition-colors duration-300 hover:text-paper"
+                        className="inline-grid size-11 place-items-center rounded-full bg-white/10 bg-linear-to-br from-white/10 to-transparent text-paper backdrop-blur-md transition-colors duration-300 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                       >
                         <Icon />
-                      </a>
+                      </SiteLink>
                     </li>
                   );
                 })}
@@ -138,20 +140,20 @@ export default function Footer() {
           <div className="grid w-full grid-cols-1 gap-10 sm:grid-cols-3 lg:max-w-[62%] lg:gap-16">
             {FOOTER.columns.map((col) => (
               <div key={col.title} className="flex flex-col">
-                <h3 className="t-small mb-4 text-[12px] font-bold uppercase tracking-[0.16em] text-paper/90">
+                <Reveal as="h3" className="t-small mb-4 text-[12px] font-bold uppercase tracking-[0.16em] text-paper/90">
                   {col.title}
-                </h3>
+                </Reveal>
                 <ul className="flex flex-col gap-3">
                   {col.links.map((l, i) => (
                     <li key={l.label + i}>
-                      <a
+                      <SiteLink
                         href={l.href}
                         target={l.href.startsWith("http") ? "_blank" : undefined}
                         rel="noreferrer"
                         className="t-small font-normal text-paper/70 transition-colors duration-300 hover:text-paper"
                       >
                         {l.label}
-                      </a>
+                      </SiteLink>
                     </li>
                   ))}
                 </ul>
@@ -165,14 +167,14 @@ export default function Footer() {
           <p className="t-small text-paper/65">{FOOTER.bottom}</p>
           <p className="t-small text-paper/65">
             Created by{" "}
-            <a
+            <SiteLink
               href="https://technexia.com/"
               target="_blank"
               rel="noreferrer"
               className="tx-logo text-paper underline-offset-4 transition-colors duration-300"
             >
-              technexia
-            </a>
+              technexia.
+            </SiteLink>
           </p>
         </div>
       </div>

@@ -1,0 +1,36 @@
+.appointment-section{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 18%,rgba(1,202,184,.16),transparent 36%),radial-gradient(ellipse at 12% 86%,rgba(74,127,119,.2),transparent 34%),linear-gradient(135deg,#071d1b 0%,#0d302d 52%,#091f1e 100%);color:#fbfcfa}
+.appointment-section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:linear-gradient(rgba(211,245,236,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(211,245,236,.07) 1px,transparent 1px);background-size:62px 62px;mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 76%)}
+.appointment-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(48px,8vw,120px);align-items:start;max-width:1500px;margin:auto}
+.appointment-intro{position:sticky;top:112px}
+.appointment-intro>.about-kicker{display:flex;align-items:center;gap:10px;color:rgba(210,239,231,.72)}
+.appointment-intro h2{color:#fbfcfa;font-size:clamp(42px,5.8vw,84px);line-height:.99;letter-spacing:-.055em}
+.appointment-intro h2 span{color:#01cab8}
+.appointment-intro>p:not(.about-kicker){max-width:40ch;margin:25px 0 0;color:rgba(234,246,241,.76);font-size:clamp(17px,1.3vw,20px);line-height:1.65}
+.appointment-call{display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:13px 0;border-bottom:1px solid rgba(228,246,240,.36);color:#f5fbf8;font-size:17px;font-weight:600;transition:gap .2s,color .2s}
+.appointment-call:hover{gap:19px;color:#01cab8}
+.appointment-form{position:relative;overflow:hidden;padding:clamp(24px,4vw,48px);border:1px solid rgba(230,255,247,.22);border-radius:24px;background:linear-gradient(138deg,rgba(255,255,255,.145),rgba(255,255,255,.07) 48%,rgba(255,255,255,.045));-webkit-backdrop-filter:blur(26px) saturate(155%);backdrop-filter:blur(26px) saturate(155%);box-shadow:0 28px 80px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.06);transition:border-color .3s,box-shadow .3s,transform .3s}
+.appointment-form:hover{border-color:rgba(230,255,247,.34);box-shadow:0 34px 90px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.08);transform:translateY(-2px)}
+.appointment-form:before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(220,255,248,.75),transparent);pointer-events:none}
+.appointment-form>*{position:relative;z-index:1}
+.appointment-form-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:1px solid rgba(227,247,240,.2);color:#baf5e9;font-size:12px;letter-spacing:.13em;font-weight:400}
+.appointment-form-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px;padding:26px 0 10px}
+.appointment-form-fields>label,.appointment-form-row>label{display:block;min-width:0;color:rgba(243,250,247,.88);font-size:17px;line-height:1.5;font-weight:600}
+.appointment-form-fields input,.appointment-form-fields select{display:block;width:100%;min-height:52px;margin-top:9px;padding:12px 13px;border:1px solid rgba(225,247,239,.2);border-radius:11px;background:rgba(2,25,23,.26);color:#f7fcfa;font:inherit;font-size:17px;font-weight:400;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.appointment-form-fields select{appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23baf5e9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px}
+.appointment-form-fields input:hover,.appointment-form-fields select:hover{border-color:rgba(225,247,239,.38);background-color:rgba(2,25,23,.38)}
+.appointment-form-fields input:focus,.appointment-form-fields select:focus{border-color:#01cab8;box-shadow:0 0 0 3px rgba(1,202,184,.2);background-color:rgba(2,25,23,.46)}
+.appointment-form-fields input::placeholder{color:rgba(232,246,241,.46)}
+.appointment-form-fields select option{background:#0c2927;color:#f7fcfa}
+.appointment-form-fields input[type=date]{color-scheme:dark}
+.appointment-form-fields>label:nth-child(3){grid-column:1/-1}
+.appointment-form-row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.appointment-form-row label>span{font-size:11px;font-weight:400;color:rgba(232,246,241,.55)}
+.appointment-submit{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(100%,360px);min-height:56px;padding:8px 9px 8px 22px;border:1px solid rgba(220,255,248,.35);border-radius:99px;background:linear-gradient(110deg,#01cab8,#47ddc4);color:#052c29;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 26px rgba(1,202,184,.2);transition:background .2s,transform .2s,box-shadow .2s}
+.appointment-form--contact .appointment-submit{width:100%}
+.appointment-submit:hover{background:linear-gradient(110deg,#25ddc8,#74eddc);transform:translateY(-2px);box-shadow:0 13px 32px rgba(1,202,184,.3)}
+.appointment-submit:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.appointment-status{margin:16px 0 0;padding:12px 14px;border:1px solid rgba(1,202,184,.24);border-radius:10px;background:rgba(1,202,184,.08);font-size:12px;line-height:1.6;color:#d9fff6}
+.appointment-status a{display:inline-flex;align-items:center;gap:5px;margin-left:5px;color:#62ead8;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.appointment-grid{grid-template-columns:1fr;gap:36px}.appointment-intro{position:static}.appointment-intro>p:not(.about-kicker){max-width:55ch}.appointment-form{max-width:760px}}
+@media(max-width:540px){.appointment-section{padding-top:66px;padding-bottom:66px}.appointment-form{padding:24px 18px;border-radius:18px}.appointment-form-fields{grid-template-columns:1fr;gap:17px}.appointment-form-fields>label:nth-child(3){grid-column:auto}.appointment-form-row{grid-column:auto;grid-template-columns:1fr;gap:17px}.appointment-form-heading{align-items:flex-start;flex-direction:column;gap:7px}.appointment-form-heading span+span{text-align:left}.appointment-submit{width:100%}}
+@media(prefers-reduced-motion:reduce){.appointment-form,.appointment-call,.appointment-form-fields input,.appointment-form-fields select,.appointment-submit{transition:none}.appointment-form:hover{transform:none}}

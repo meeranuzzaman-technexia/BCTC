@@ -1,5 +1,8 @@
+import SiteLink from "./ui/SiteLink.jsx";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLenis } from "lenis/react";
+import { useMatch } from "react-router-dom";
 import ArrowButton from "./ui/ArrowButton.jsx";
 import { NAV_LINKS, MOBILE_LINKS, CONTACT } from "../data/content.js";
 import { cn } from "../lib/utils.js";
@@ -66,15 +69,38 @@ function useHeaderLight() {
 
 
 export default function Header() {
+  const onContactPage = useMatch("/contact-us");
+  const mobileLinks = onContactPage
+    ? MOBILE_LINKS.filter(link => link.href !== "/contact-us/#appointment")
+    : MOBILE_LINKS;
+  const lenis = useLenis();
   const light = useHeaderLight();
   const [menuOpen, setMenuOpen] = useState(false);
   const { hidden, scrolled } = useHeaderScroll(menuOpen);
   const solid = menuOpen || scrolled;
 
   useEffect(() => {
-    if (menuOpen) document.body.classList.add("no-scroll");
-    else document.body.classList.remove("no-scroll");
-  }, [menuOpen]);
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    document.documentElement.classList.add("mobile-menu-open");
+    lenis?.stop();
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.documentElement.classList.remove("mobile-menu-open");
+      lenis?.start();
+    };
+  }, [menuOpen, lenis]);
+
+  const closeMenu = () => {
+    // Unlock before the click reaches the smooth anchor handler.
+    if (menuOpen) {
+      document.documentElement.classList.remove("mobile-menu-open");
+      lenis?.start();
+    }
+    setMenuOpen(false);
+  };
 
   const textColor = menuOpen || light ? "text-paper" : "text-ink";
   const dotColor = menuOpen || light ? "bg-paper" : "bg-ink";
@@ -98,9 +124,9 @@ export default function Header() {
         <div className="px-site w-full py-[10px] md:py-[12px]">
           <div className="flex items-center justify-between gap-6">
             {/* Logo */}
-            <a
+            <SiteLink
               href="#home"
-              onClick={() => setMenuOpen(false)}
+              onClick={closeMenu}
               aria-label="Bone Care Trauma Centre — Home"
               className="shrink-0"
             >
@@ -113,28 +139,30 @@ export default function Header() {
                 alt="Bone Care Trauma Centre"
                 className="h-[42px] w-auto transition-all duration-500 md:h-[52px]"
               />
-            </a>
+            </SiteLink>
 
             {/* Desktop nav */}
             <div className="hidden items-center gap-7 lg:flex">
               <nav className="flex items-center gap-[14px]">
                 {NAV_LINKS.map((l, i) => (
                   <div key={l.label + i} className="flex items-center gap-[14px]">
-                    <a
+                    <SiteLink
                       href={l.href}
                       className={`t-nav transition-all duration-500 hover:opacity-75 ${textColor}`}
                     >
                       {l.label}
-                    </a>
+                    </SiteLink>
                     {i < NAV_LINKS.length - 1 && (
                       <span className={`h-1 w-1 rounded-full transition-colors duration-500 ${dotColor}`} />
                     )}
                   </div>
                 ))}
               </nav>
-              <ArrowButton variant={light ? "white" : "dark"} href="#contact">
-                Contact Us
-              </ArrowButton>
+              {!onContactPage && (
+                <ArrowButton className="lg:w-56" variant={light ? "white" : "dark"} href="/contact-us/#appointment">
+                  Book an Appointment
+                </ArrowButton>
+              )}
             </div>
 
             {/* Mobile hamburger */}
@@ -162,55 +190,57 @@ export default function Header() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="flex h-full w-full flex-col justify-between overflow-y-auto pt-[18vh] pb-10">
+            <div data-lenis-prevent className="flex h-full w-full flex-col justify-between overflow-y-auto overscroll-contain pt-[18vh] pb-10">
               <div className="flex flex-col gap-5">
                 <p className="t-base px-5 text-paper/65 tracking-[0.02em]">Menu</p>
                 <div className="flex flex-col">
-                  {MOBILE_LINKS.map((l, i) => (
-                    <a
+                  {mobileLinks.map((l, i) => (
+                    <SiteLink
                       key={l.label}
                       href={l.href}
-                      onClick={() => setMenuOpen(false)}
+                      onClick={closeMenu}
                       className={`px-5 py-4 text-[clamp(30px,8vw,44px)] font-medium leading-none tracking-[-0.03em] border-t border-white/10 ${
-                        i === MOBILE_LINKS.length - 1 ? "border-b" : ""
+                        i === mobileLinks.length - 1 ? "border-b" : ""
                       }`}
                     >
                       {l.label}
-                    </a>
+                    </SiteLink>
                   ))}
                 </div>
-                <div className="mt-6 flex flex-col gap-4 px-5">
-                  <p className="t-title text-paper">Get in Touch</p>
-                  <ArrowButton
-                    variant="white"
-                    size="lg"
-                    className="w-full"
-                    href="#contact"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    Contact Us
-                  </ArrowButton>
-                </div>
+                {!onContactPage && (
+                  <div className="mt-6 flex flex-col gap-4 px-5">
+                    <p className="t-title text-paper">Get in Touch</p>
+                    <ArrowButton
+                      variant="white"
+                      size="lg"
+                      className="w-full"
+                      href="/contact-us/#appointment"
+                      onClick={closeMenu}
+                    >
+                      Book an Appointment
+                    </ArrowButton>
+                  </div>
+                )}
               </div>
 
               <div className="mt-12 grid grid-cols-2 gap-6 px-5">
                 <div className="flex flex-col gap-3">
                   <p className="t-small text-paper/65 tracking-[0.02em]">Contact</p>
-                  <a href={CONTACT.emailHref} className="t-base text-paper break-all">
+                  <SiteLink href={CONTACT.emailHref} className="t-base text-paper break-all">
                     {CONTACT.email}
-                  </a>
+                  </SiteLink>
                 </div>
                 <div className="flex flex-col gap-3">
                   <p className="t-small text-paper/65 tracking-[0.02em]">Phone</p>
-                  <a href={CONTACT.phone1Href} className="t-base text-paper">
+                  <SiteLink href={CONTACT.phone1Href} className="t-base text-paper">
                     {CONTACT.phone1}
-                  </a>
-                  <a href={CONTACT.phone2Href} className="t-base text-paper">
+                  </SiteLink>
+                  <SiteLink href={CONTACT.phone2Href} className="t-base text-paper">
                     {CONTACT.phone2}
-                  </a>
-                  <a href={CONTACT.mobileHref} className="t-base text-paper">
+                  </SiteLink>
+                  <SiteLink href={CONTACT.mobileHref} className="t-base text-paper">
                     {CONTACT.mobile}
-                  </a>
+                  </SiteLink>
                 </div>
               </div>
             </div>

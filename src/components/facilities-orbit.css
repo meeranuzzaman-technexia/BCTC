@@ -1,0 +1,27 @@
+.facilities-orbit-section{padding-top:clamp(32px,5vw,72px);background:#F3F6F3}
+.facilities-orbit-intro{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px;background:#F3F6F3;color:#153b3a;text-align:center}
+.facilities-orbit-intro h2{max-width:16ch;margin:0;color:#153b3a;font-size:clamp(42px,5.8vw,84px);font-weight:500;line-height:.98;letter-spacing:-.065em}
+.facilities-orbit-intro p{max-width:58ch;margin:16px 0 0;color:#536a64;font-size:clamp(17px,1.3vw,20px);line-height:1.65}
+.facilities-orbit-track{position:relative;height:300svh;background:#F3F6F3}
+.facilities-orbit-stage{position:sticky;top:0;height:100svh;background:#F3F6F3;color:#153b3a;isolation:isolate}
+.facilities-orbit-kicker{margin-bottom:12px;color:#598078;font-size:10px;font-weight:600;letter-spacing:.17em}
+.facilities-orbit-anchor{position:absolute;left:50%;top:clamp(32px,8svh,80px);z-index:3;translate:-50% 0}
+.facilities-orbit-scene{position:relative;width:var(--orbit-size);height:var(--orbit-size);--orbit-size:clamp(320px,39vw,500px);transform-origin:center}
+.facilities-orbit-ring{position:relative;width:100%;height:100%;border-radius:50%}
+.facilities-orbit-outline{position:absolute;inset:0;border:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(21,59,58,.68) 0deg,rgba(21,59,58,.64) 142deg,rgba(21,59,58,.2) 218deg,transparent 292deg,rgba(21,59,58,.18) 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px));filter:drop-shadow(0 0 1px rgba(21,59,58,.15))}
+.facility-orbit-node-position{position:absolute;left:50%;top:50%;width:0;height:0}
+.facility-orbit-node{position:absolute;left:0;top:0;display:block;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;translate:-50% -50%;z-index:2}
+.facility-orbit-dot{position:absolute;inset:3px;border:1px solid #153b3a;border-radius:50%;background:#153b3a;box-shadow:0 0 0 2px rgba(242,245,242,.9);transition:background .2s,scale .2s,box-shadow .2s}
+.facility-orbit-node:hover .facility-orbit-dot{inset:1px;background:#01a897;box-shadow:0 0 0 3px rgba(1,202,184,.28),0 0 0 5px rgba(242,245,242,.85);scale:1.05}
+.facilities-orbit-center-wrap{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.facilities-orbit-center{display:flex;width:68%;max-width:330px;flex-direction:column;align-items:center;text-align:center;pointer-events:auto}
+.facilities-orbit-center h3{margin:0;color:#153b3a;font-size:clamp(23px,2.7vw,36px);font-weight:500;line-height:1.07;letter-spacing:-.045em}
+.facilities-orbit-center p{margin:14px 0 18px;color:#586f69;font-size:clamp(17px,1.05vw,18px);line-height:1.55}
+.facilities-orbit-cta{position:absolute;left:50%;translate:-50% 0;width:max-content;bottom:clamp(28px,4vw,52px);z-index:8}
+.facilities-orbit-progress{position:absolute;right:var(--pad-x);bottom:clamp(28px,4vw,52px);z-index:8;display:flex;align-items:center;gap:12px;color:#536b65;font-size:10px;font-weight:600;letter-spacing:.1em}
+.facilities-orbit-progress-line{display:block;width:74px;height:2px;overflow:hidden;border-radius:99px;background:rgba(21,59,58,.16)}
+.facilities-orbit-progress-line i{display:block;width:100%;height:100%;background:#01a897;transform:scaleX(0)}
+@media(max-width:900px){.facilities-orbit-scene{--orbit-size:clamp(320px,55vw,460px)}.facilities-orbit-intro h2{font-size:clamp(42px,7.5vw,76px)}.facilities-orbit-center{width:70%}}
+@media(max-width:640px){.facilities-orbit-intro{padding-inline:22px}.facilities-orbit-intro h2{font-size:clamp(38px,10vw,58px)}.facilities-orbit-intro p{max-width:40ch;font-size:17px}.facilities-orbit-kicker{font-size:8px}.facilities-orbit-scene{--orbit-size:clamp(270px,76vw,360px)}.facilities-orbit-center{width:70%}.facilities-orbit-center h3{font-size:clamp(20px,6vw,28px)}.facilities-orbit-center p{font-size:17px;line-height:1.4;margin:10px 0 12px}.facilities-orbit-progress{bottom:18px;gap:8px}.facilities-orbit-progress-line{width:46px}}
+@media(max-width:640px){.facilities-orbit-cta{bottom:46px}.facilities-orbit-progress{bottom:18px}}
+@media(prefers-reduced-motion:reduce){.facility-orbit-dot{transition:none}}

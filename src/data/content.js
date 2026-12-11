@@ -14,33 +14,30 @@
 
 export const MEDIA = {
   heroVideo:
-    "https://videos.pexels.com/video-files/3971197/3971197-hd_1920_1080_24fps.mp4",
-  // heroPoster removed: remote "abstract texture" poster used to flash before the
-  // local hero video (5.mp4) loaded. Hero now shows a clean near-black bg until the video plays.
+    "https://coblysetolecbhqkyhvs.supabase.co/storage/v1/object/public/video/5.mp4",
   sideImage:
     "https://images.pexels.com/photos/14996421/pexels-photo-14996421.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1400&w=1000",
   careModes:
     "https://images.pexels.com/photos/5700035/pexels-photo-5700035.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=1900",
   faqImage:
     "https://images.pexels.com/photos/31507195/pexels-photo-31507195.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1400&w=1000",
-  ctaImage:
-    "https://images.pexels.com/photos/3776451/pexels-photo-3776451.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=1900",
+  ctaImage: "/media/5.webp",
 };
 
 /* SECTION 1 — Header / Navigation
-   Logo: Bone Care Trauma Centre · Nav: Home | About Us | Facilities | Contact Us · CTA: Contact Us */
+   Logo: Bone Care Trauma Centre · Desktop nav: Home | About Us | Facilities · CTA: Contact Us */
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "#about" },
   { label: "Facilities", href: "#facilities" },
-  { label: "Contact Us", href: "#contact" },
 ];
 
 export const MOBILE_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "#about" },
   { label: "Facilities", href: "#facilities" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Contact Us", href: "/contact-us/" },
+  { label: "Book an Appointment", href: "/contact-us/#appointment" },
 ];
 
 export const CONTACT = {
@@ -48,9 +45,9 @@ export const CONTACT = {
   phone1: "022-2113610",
   phone2: "022-2113611",
   mobile: "+92 333 2311761",
-  phone1Href: "tel:+92222113610",
-  phone2Href: "tel:+92222113611",
-  mobileHref: "tel:+923332311761",
+  phone1Href: "tel:92222113610",
+  phone2Href: "tel:92222113611",
+  mobileHref: "tel:923332311761",
   email: "info@bonecare.com.pk",
   emailHref: "mailto:info@bonecare.com.pk",
 };
@@ -60,8 +57,8 @@ export const HERO = {
   label: "BONE CARE TRAUMA CENTRE · HYDERABAD",
   title: "Comprehensive Healthcare, Rooted in Care.",
   sub: "A modern multi-specialty hospital dedicated to patient care, trauma management and orthopaedic services. Serving the community with accessible emergency and elective healthcare since 2001.",
-  primary: "Explore Our Facilities",
-  secondary: "Contact Us",
+  primary: "Find a Doctor",
+  secondary: "Emergency? Call Now",
 };
 
 /* SECTION 3 — Introduction / Hospital Overview
@@ -82,52 +79,52 @@ export const INTRO = {
   cta: "See Our Journey",
 };
 
-/* SECTION 4 — Core Areas of Care (three image cards + surgical care) */
+/* SECTION 4 — Core Areas of Care (six image cards) */
 export const CORE_AREAS = {
   title: "Core Areas of Care",
   tagline: "Comprehensive facilities and support for every stage of your care.",
   cards: [
     {
       n: "01",
-      title: "Trauma & Emergency",
-      sub: "Round-the-Clock Care",
-      desc: "Round-the-clock emergency services to support patients requiring immediate medical attention.",
-      image:
-        "/media/5.webp",    },
+      title: "Emergency and trauma",
+      desc: "Round-the-clock care for injuries that cannot wait.",
+      image: "/media/Frame 9.webp",
+      imageAlt: "Bone Care Trauma Centre hospital exterior in Hyderabad",
+    },
     {
       n: "02",
-      title: "Orthopaedic Surgery",
-      sub: "Knee Replacement",
-      desc: "Specialized orthopaedic care and surgical procedures, including knee replacement surgery.",
-      image:
-        "/media/2.webp",    },
+      title: "Orthopaedic surgery",
+      desc: "Specialised procedures, including knee replacement.",
+      image: "/media/Frame 10.webp",
+      imageAlt: "Knee joint replacement implant",
+    },
     {
       n: "03",
-      title: "Diagnostic Services",
-      sub: "CT · X-Ray · Ultrasound · Lab",
-      desc: "Diagnostic facilities including CT Scan, X-Ray, ultrasound and laboratory services to support patient assessment and treatment.",
-      image:
-        "/media/3.webp",    },
+      title: "Operation theatres",
+      desc: "Modular theatres with endoscopy, laparoscopy and C-arm.",
+      image: "/media/Frame 11.webp",
+      imageAlt: "Operating theatre at Bone Care Trauma Centre",
+    },
     {
       n: "04",
-      title: "Surgical Care",
-      sub: "OT · Endoscopy · Laparoscopy",
-      desc: "Surgical facilities including modular operation theatres, endoscopy and laparoscopy.",
-      image:
-        "/media/4.webp",    },
-  ],
-  additional: [
-    {
-      title: "Surgical Facilities",
-      desc: "Modern modular operation theatres supported by endoscopy, laparoscopy and C-Arm facilities.",
+      title: "Diagnostics",
+      desc: "CT scan, X-ray, ultrasound and laboratory on site.",
+      image: "/media/Frame 12.webp",
+      imageAlt: "CT scanner in a diagnostic imaging room",
     },
     {
-      title: "Physiotherapy & Rehabilitation",
-      desc: "Rehabilitation and physiotherapy services to support recovery and mobility.",
+      n: "05",
+      title: "ICU and HDU",
+      desc: "Critical care with close monitoring.",
+      image: "/media/Frame 13.webp",
+      imageAlt: "Hospital patient monitor in a critical care room",
     },
     {
-      title: "Patient Care & Support",
-      desc: "In-house pharmacy, patient rooms, wards and counseling services.",
+      n: "06",
+      title: "Physiotherapy and rehab",
+      desc: "Regain strength and mobility after injury or surgery.",
+      image: "/media/Frame 14.webp",
+      imageAlt: "Bone Care Trauma Centre corridor near physiotherapy",
     },
   ],
   cta: "View All Facilities",
@@ -140,7 +137,6 @@ export const JOURNEY = {
   text: "Established in 2001 with 12 beds, Bone Care Trauma Centre has grown into a multi-specialty healthcare facility. The hospital expanded from a single-specialty orthopaedics hospital into a broader medical and surgical care institution. Bone Care Trauma Centre is the first hospital in Hyderabad, Sindh, licensed by the Sindh Healthcare Commission (SHCC).",
   stats: [
     { value: "2001", label: "Year of establishment" },
-    { value: "12 Beds", label: "Initial hospital capacity" },
     { value: "89 Beds", label: "Hospital capacity as of 2023" },
     { value: "SHCC", label: "Regular licensing recognition" },
   ],
@@ -187,7 +183,7 @@ export const FACILITIES = {
 /* SECTION 7 — Licensing / Recognition (centered banner replacing the logo strip) */
 export const RECOGNITION = {
   label: "SHCC Regular License",
-  title: "A Milestone in Healthcare for Hyderabad",
+  title: "Twenty-five years of putting bones back together.",
   text: "Bone Care Trauma Centre is the first hospital in Hyderabad, Sindh, licensed by the Sindh Healthcare Commission (SHCC).",
 };
 
@@ -195,7 +191,7 @@ export const RECOGNITION = {
 export const CTA = {
   title: "Your Health Deserves Dedicated Care.",
   text: "For healthcare inquiries, emergency assistance or information about our hospital facilities, get in touch with Bone Care Trauma Centre.",
-  primary: "Contact Us",
+  primary: "Book an Appointment",
   secondary: "Call Now",
 };
 
@@ -228,13 +224,13 @@ export const FOOTER = {
       title: "Contact Information",
       links: [
         { label: "Bone Care Trauma Centre, Hyderabad, Sindh, Pakistan", href: "#contact" },
-        { label: "Phone: 022-2113610 / 022-2113611", href: "tel:+92222113610" },
-        { label: "Mobile: +92 333 2311761", href: "tel:+923332311761" },
+        { label: "Phone: 022-2113610 / 022-2113611", href: "tel:0222113610" },
+        { label: "Mobile: +92 333 2311761", href: "tel:923332311761" },
         { label: "info@bonecare.com.pk", href: "mailto:info@bonecare.com.pk" },
       ],
     },
   ],
-  bottom: "© Bone Care Trauma Centre. All Rights Reserved.",
+  bottom: "© 2026 Bone Care Trauma Centre. All Rights Reserved.",
 };
 
 /* Footer social icons — real Bone Care profiles.

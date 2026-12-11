@@ -88,7 +88,7 @@ export const Card = ({ rotate, scale, children }) => {
  * The wrapped page section itself starts tilted (rotateX) and slides up
  * flat into place as it enters the viewport.
  */
-export const PageScroll = ({ children, className = "" }) => {
+export const PageScroll = ({ children, className = "", id }) => {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -114,6 +114,7 @@ export const PageScroll = ({ children, className = "" }) => {
   return (
     <div
       ref={containerRef}
+      id={id}
       className={`relative w-full ${className}`}
       style={{ perspective: "1200px" }}
     >
